@@ -1,0 +1,16 @@
+# 构建产物（可重新生成）
+apk/build/
+apk/assets/www/
+apk/personal/
+apk/*.apk
+apk/*.idsig
+*.bak-*
+
+# 签名与密码 —— 永不入库
+*.keystore
+keystore.pass
+KEYSTORE_PASS*
+
+# 私人内容
+apk/用户作品.json
+apk/icon-src.jpg
