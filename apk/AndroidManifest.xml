@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.dafeiyu.xinghe"
+    android:versionCode="10"
+    android:versionName="2.5.4">
+
+  <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34" />
+
+  <uses-permission android:name="android.permission.CAMERA" />
+  <uses-permission android:name="android.permission.INTERNET" />
+  <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
+  <uses-feature android:name="android.hardware.camera" android:required="false" />
+
+  <!-- usesCleartextTraffic 必须为 true：应用内的 HTTP 服务只监听 127.0.0.1，
+       targetSdk≥28 默认禁止明文 HTTP，WebView 会报 ERR_CLEARTEXT_NOT_PERMITTED。
+       本应用不访问任何外网地址，放行明文仅覆盖本机回环。 -->
+  <application
+      android:label="星河圣诞树"
+      android:icon="@mipmap/ic_launcher"
+      android:roundIcon="@mipmap/ic_launcher_round"
+      android:allowBackup="false"
+      android:usesCleartextTraffic="true"
+      android:hardwareAccelerated="true">
+    <activity
+        android:name=".MainActivity"
+        android:exported="true"
+        android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|keyboard|uiMode|smallestScreenSize|density|locale|layoutDirection|fontScale"
+        android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+    </activity>
+  </application>
+</manifest>

@@ -1,0 +1,82 @@
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div class="stage">
+  <header style="display:flex;flex-direction:column;align-items:center">
+    <h1>MERRY CHRISTMAS</h1>
+    <p class="to" id="toLine"></p>
+  </header>
+  <footer class="foot">
+    <p class="wish" id="wishLine"></p>
+    <p class="tip">拖动旋转/俯仰 · 双指缩放（滚轮同效） · 点照片放大 · ❄ 在雾上写字</p>
+  </footer>
+</div>
+
+<div class="fabs">
+  <button class="fab pulse" id="btnPhoto" aria-label="添加照片">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 8.5h3.4L8.2 5.6h7.6l1.8 2.9H21v10.9H3z"/><circle cx="12" cy="13.4" r="3.3"/>
+    </svg>
+  </button>
+  <button class="fab" id="btnMusic" aria-label="背景音乐">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 17.5V5.2l10-1.9v12.2"/><circle cx="6.6" cy="17.7" r="2.4"/>
+      <circle cx="16.6" cy="15.7" r="2.4"/>
+    </svg>
+  </button>
+  <button class="fab" id="btnEdit" aria-label="编辑祝福">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 20h4L20.2 7.8l-4-4L4 16z"/><path d="M14.5 5.5l4 4"/>
+    </svg>
+  </button>
+  <button class="fab" id="btnFog" aria-label="在雾上写字">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3v18"/><path d="M4.2 7.5l15.6 9"/><path d="M19.8 7.5l-15.6 9"/>
+    </svg>
+  </button>
+  <button class="fab" id="btnShare" aria-label="导出卡片">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/>
+    </svg>
+  </button>
+  <button class="fab" id="btnFire" aria-label="烟花祝福" style="font-size:21px">🎆</button>
+</div>
+
+<div class="panel" id="panel">
+  <h2>写一句祝福</h2>
+  <div class="field">
+    <label>收件人（留空则不显示）</label>
+    <input id="inTo" maxlength="16" placeholder="比如：妈妈 / 老张 / 屏幕前的你">
+  </div>
+  <div class="field">
+    <label>祝福语</label>
+    <textarea id="inMsg" rows="2" maxlength="60" placeholder="愿这棵小树，替我把祝福送到你身边。"></textarea>
+  </div>
+  <div class="row">
+    <button class="btn" id="btnReset">恢复默认</button>
+    <button class="btn primary" id="btnDone">完成</button>
+  </div>
+</div>
+
+<input type="file" id="fileInput" accept="image/*" multiple style="display:none">
+<div class="viewer" id="viewer"><img id="viewerImg" alt=""></div>
+<div class="focusbar" id="focusBar">
+  <button id="btnFocusView">查看原图</button>
+  <button id="btnFocusClose" class="primary">收起</button>
+</div>
+<div class="toast" id="toast"></div>
+<div class="frost" id="fog">
+  <canvas id="fc"></canvas>
+  <div class="fbar">
+    <button id="fClear">重写</button>
+    <button id="fSend" class="primary" disabled>送出</button>
+    <button id="fClose">关闭</button>
+  </div>
+</div>
+<canvas id="fly"></canvas>

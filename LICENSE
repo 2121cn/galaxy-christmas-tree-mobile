@@ -1,0 +1,30 @@
+MIT License
+
+Copyright (c) 2026 dafeiyu (mobile adaptation layer only)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+
+---
+
+重要范围说明 / SCOPE
+
+本许可证**仅覆盖本仓库作者原创的手机端适配层**（Android 壳、打包器、离线化、
+作品包机制、图标生成器等）。
+
+上游项目 zwxll/galaxy-christmas-tree 的代码与视觉/交互设计版权归原作者所有，
+不在本许可证范围内，使用与分发须遵守原作者声明：
+https://github.com/zwxll/galaxy-christmas-tree
+（作者抖音号 Vvxxx1223；须保留署名，禁止抹除署名、倒卖与违规商用。）
+
+「雪橇绕树」「雾面写字」的设计参考自 yanami-sec/christmas-snow-globe
+（抖音 @yanami），本仓库为独立重新实现。
