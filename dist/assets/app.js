@@ -4783,12 +4783,18 @@ async function readResponseBytes(response, { expectedBytes = 0, onChunk } = {}) 
   return combined;
 }
 
-async function fetchAsset(url, { fetchFn, timeoutMs = 25_000, expectedBytes = 0, minBytes = 1, onChunk }) {
+async function fetchAsset(url, { fetchFn, timeoutMs = 60_000, expectedBytes = 0, minBytes = 1, onChunk }) {
   if (typeof fetchFn !== 'function') {
     throw new Error('当前环境不支持网络请求');
   }
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(new Error('Request timeout')), timeoutMs);
+  let timer = null;
+  // 每收到一块数据就顺延超时：网速慢也能把大模型下完，真正卡死超过 timeoutMs 才中断。
+  const armTimer = () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => controller.abort(new Error('Request timeout')), timeoutMs);
+  };
+  armTimer();
 
   try {
     const response = await fetchFn(url, { signal: controller.signal });
@@ -4797,7 +4803,13 @@ async function fetchAsset(url, { fetchFn, timeoutMs = 25_000, expectedBytes = 0,
       response?.body?.cancel?.().catch?.(() => {});
       throw new Error(`无效资源响应 (${response?.status || 0}): ${url}`);
     }
-    const bytes = await readResponseBytes(response, { expectedBytes, onChunk });
+    const bytes = await readResponseBytes(response, {
+      expectedBytes,
+      onChunk: (loaded, total) => {
+        armTimer();
+        onChunk?.(loaded, total);
+      },
+    });
     if (bytes.byteLength < minBytes) {
       throw new Error(`模型文件大小异常 (${bytes.byteLength})`);
     }
@@ -4810,7 +4822,7 @@ async function fetchAsset(url, { fetchFn, timeoutMs = 25_000, expectedBytes = 0,
 function createMediaPipeAssetLoader({
   fetchFn = globalThis.fetch?.bind(globalThis),
   cacheStorage = globalThis.caches,
-  timeoutMs = 25_000,
+  timeoutMs = 60_000,
 } = {}) {
   const memory = new Map();
   const inflight = new Map();
